@@ -1804,6 +1804,8 @@
     // Must run after queueMinimap is defined (const -> temporal dead zone).
     if (window.App.zoom && window.App.zoom.initZoom) {
       zoomApi = window.App.zoom.initZoom(els, config, () => cells, () => local, centerOf, queueMinimap);
+      // Ensure board scroll container allows unrestricted free 360-degree panning
+      els.boardScroll.style.padding = '50vh 50vw';
     }
     function minimapJump(event) {
       const box = els.boardScroll;
@@ -1991,5 +1993,5 @@
   if (document.body.dataset.page === 'game') initGame();
 })();
 
-// Fixed viewport: never let the page itself scroll or browser-zoom with the wheel.
-document.addEventListener('wheel', (e) => { if (e.ctrlKey || !e.target.closest('.ll-menu, .ll-players-body, .modal')) e.preventDefault(); }, { passive: false });
+// Fixed viewport: allow normal scrolling and panning over the board container, prevent default only elsewhere.
+document.addEventListener('wheel', (e) => { if (e.ctrlKey || (!e.target.closest('.ll-menu, .ll-players-body, .modal') && !e.target.closest('#board-scroll'))) e.preventDefault(); }, { passive: false });

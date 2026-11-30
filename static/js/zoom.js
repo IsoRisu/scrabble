@@ -57,6 +57,12 @@
       box.scrollTop = (box.scrollTop + a.y) * (box.scrollHeight / oldH) - a.y;
     }
 
+    // Ensure generous scroll padding/margins so board can be panned freely in any direction
+    if (els.boardScroll) {
+      els.boardScroll.style.padding = '50vh 50vw';
+      els.boardScroll.style.boxSizing = 'content-box';
+    }
+
     function zoomFrame() {
       zRaf = 0;
       if (zTarget === null) return;
@@ -182,9 +188,8 @@
 
     els.boardScroll.addEventListener('pointerdown', (event) => {
       const box = els.boardScroll;
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (event.button !== 0) return;
       if (event.target.closest('.tile.pending')) return;
-      if (box.scrollWidth <= box.clientWidth && box.scrollHeight <= box.clientHeight) return;
       pan = { x: event.clientX, y: event.clientY, left: box.scrollLeft, top: box.scrollTop, moved: false, id: event.pointerId };
     });
 
