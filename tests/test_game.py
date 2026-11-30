@@ -615,6 +615,19 @@ class RoomFlowTests(unittest.TestCase):
         self.assertEqual(room.final_round, {opp.seat})
         self.assertEqual(room.current, opp.seat)
 
+    def test_last_turn_triggers_when_bag_runs_out_during_play(self):
+        room, a, b = make_room("wild")
+        # Empty bag except 2 tiles, and player draws them leaving bag empty
+        room.bag = room.bag[:2]
+        mover = room.players[room.current]
+        opp = room.players[1 - room.current]
+        give(mover, list("CATQQQQ"))
+        move(room, mover, "CAT", 12, 10)
+        self.assertEqual(len(room.bag), 0)
+        self.assertEqual(room.status, "playing")
+        self.assertIsNotNone(room.final_round)
+        self.assertIn(opp.seat, room.final_round)
+
     def test_passing_during_last_turn_is_allowed(self):
         # (2) Passing during the last turn is allowed.
         room, a, b = make_room("wild")

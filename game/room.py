@@ -1030,8 +1030,8 @@ class Room:
                 self._finish(out_seat=player.seat)
         else:
             self.current = self._next_seat(player.seat)
-            if self.final_round is None and not self.bag and drawn:
-                self._start_last_turn(player, "The last tile was taken")
+            if self.final_round is None and not self.bag:
+                self._start_last_turn(player, "The bag ran out of tiles")
             else:
                 self._advance_final_round(player)
         return {"score": score.total, "words": texts, "bingo": score.bingo, "bingo_bonus": score.bonus}
