@@ -182,9 +182,8 @@
 
     els.boardScroll.addEventListener('pointerdown', (event) => {
       const box = els.boardScroll;
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (event.button !== 0) return;
       if (event.target.closest('.tile.pending')) return;
-      if (box.scrollWidth <= box.clientWidth && box.scrollHeight <= box.clientHeight) return;
       pan = { x: event.clientX, y: event.clientY, left: box.scrollLeft, top: box.scrollTop, moved: false, id: event.pointerId };
     });
 

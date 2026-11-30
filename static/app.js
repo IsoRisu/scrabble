@@ -1991,5 +1991,5 @@
   if (document.body.dataset.page === 'game') initGame();
 })();
 
-// Fixed viewport: never let the page itself scroll or browser-zoom with the wheel.
-document.addEventListener('wheel', (e) => { if (e.ctrlKey || !e.target.closest('.ll-menu, .ll-players-body, .modal')) e.preventDefault(); }, { passive: false });
+// Fixed viewport: allow normal scrolling and panning over the board container, prevent default only elsewhere.
+document.addEventListener('wheel', (e) => { if (e.ctrlKey || (!e.target.closest('.ll-menu, .ll-players-body, .modal') && !e.target.closest('#board-scroll'))) e.preventDefault(); }, { passive: false });
