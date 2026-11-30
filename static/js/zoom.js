@@ -188,9 +188,10 @@
 
     els.boardScroll.addEventListener('pointerdown', (event) => {
       const box = els.boardScroll;
-      if (event.button !== 0) return;
-      if (event.target.closest('.tile.pending')) return;
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      if (event.target.closest('.tile.pending, .tile, button, input')) return;
       pan = { x: event.clientX, y: event.clientY, left: box.scrollLeft, top: box.scrollTop, moved: false, id: event.pointerId };
+      try { els.boardScroll.setPointerCapture(event.pointerId); } catch (_) {}
     });
 
     let moveRaf = 0;
@@ -205,10 +206,7 @@
           if (!pan || !e || e.pointerId !== pan.id) return;
           const dx = e.clientX - pan.x;
           const dy = e.clientY - pan.y;
-          if (!pan.moved && Math.hypot(dx, dy) < 5) return;
-          if (!pan.moved) {
-            try { els.boardScroll.setPointerCapture(pan.id); } catch (_) { /* ignore */ }
-          }
+          if (!pan.moved && Math.hypot(dx, dy) < 3) return;
           pan.moved = true;
           els.boardScroll.classList.add('panning');
           els.boardScroll.scrollLeft = pan.left - dx;
