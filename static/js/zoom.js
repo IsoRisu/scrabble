@@ -57,6 +57,12 @@
       box.scrollTop = (box.scrollTop + a.y) * (box.scrollHeight / oldH) - a.y;
     }
 
+    // Ensure generous scroll padding/margins so board can be panned freely in any direction
+    if (els.boardScroll) {
+      els.boardScroll.style.padding = '50vh 50vw';
+      els.boardScroll.style.boxSizing = 'content-box';
+    }
+
     function zoomFrame() {
       zRaf = 0;
       if (zTarget === null) return;

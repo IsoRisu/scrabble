@@ -1804,6 +1804,8 @@
     // Must run after queueMinimap is defined (const -> temporal dead zone).
     if (window.App.zoom && window.App.zoom.initZoom) {
       zoomApi = window.App.zoom.initZoom(els, config, () => cells, () => local, centerOf, queueMinimap);
+      // Ensure board scroll container allows unrestricted free 360-degree panning
+      els.boardScroll.style.padding = '50vh 50vw';
     }
     function minimapJump(event) {
       const box = els.boardScroll;
